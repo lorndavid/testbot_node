@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta http-equiv="refresh" content="30"> </head>
+<body class="bg-light p-4">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>🤖 Enterprise Bot Dashboard</h2>
+            <span class="badge bg-primary">Live Status</span>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card p-3 text-center border-0 shadow-sm">
+                    <h5>Total (24h)</h5>
+                    <h3><%= messages.length %></h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 text-center border-0 shadow-sm">
+                    <h5>Pending</h5>
+                    <h3 class="text-danger"><%= messages.filter(m => m.status === 'PENDING').length %></h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 text-center border-0 shadow-sm">
+                    <h5>Solved</h5>
+                    <h3 class="text-success"><%= messages.filter(m => m.status === 'SOLVED').length %></h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Recent Messages</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Time</th>
+                                <th>User</th>
+                                <th>Question</th>
+                                <th>Status</th>
+                                <th>Admin Response</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% messages.forEach(msg => { %>
+                                <tr>
+                                    <td><%= new Date(msg.created_at).toLocaleTimeString() %></td>
+                                    <td><%= msg.user_name %></td>
+                                    <td><%= msg.question %></td>
+                                    <td>
+                                        <% if (msg.status === 'PENDING') { %>
+                                            <span class="badge bg-danger">PENDING</span>
+                                        <% } else { %>
+                                            <span class="badge bg-success">SOLVED</span>
+                                        <% } %>
+                                    </td>
+                                    <td><%= msg.answer || '-' %> <br><small class="text-muted"><%= msg.admin_responder %></small></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
